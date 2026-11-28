@@ -299,6 +299,8 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.marq .track{animation:none}}
 #aiBar{bottom:5rem!important}
+#aiBar #aiForm{display:none}
+#aiBar.open #aiForm{display:flex}
 </style>
 </head>
 <body id="top">
@@ -311,6 +313,7 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
   <a class="ditem" href="https://medium.com/@sagargurav1812" target="_blank" rel="noreferrer" data-tip="Blog" aria-label="Blog"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg></a>
   <a class="ditem" href="https://www.linkedin.com/in/sagargrv/" target="_blank" rel="noreferrer" data-tip="Resume" aria-label="Resume"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"></path><path d="M15 8h-5"></path><path d="M19 17V5a2 2 0 0 0-2-2H4"></path><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"></path></svg></a>
   <a class="ditem" href="#contact" data-tip="Contact" aria-label="Contact"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"></path><circle cx="12" cy="11" r="4"></circle><circle cx="12" cy="12" r="10"></circle></svg></a>
+  <button class="ditem" id="dockAi" data-tip="Ask AI" aria-label="Open AI chat" onclick="sgAiToggle()"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg></button>
   <div class="dsep"></div>
   <button class="ditem" id="themebtn" data-tip="Theme" aria-label="Toggle theme"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
 </nav>
@@ -622,6 +625,14 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
 
 <script src="/static/ai-bar.js" defer></script>
 <script>
+window.sgAiToggle=function(){
+  var b=document.getElementById('aiBar');if(!b)return;
+  var t=document.getElementById('aiText');
+  if(b.classList.contains('open')){b.classList.remove('open');if(t)t.blur();}
+  else{b.classList.add('open');if(t)t.focus();}
+};
+</script>
+<script>
 (function(){
   // theme
   var root=document.documentElement, btn=document.getElementById('themebtn');
@@ -662,4 +673,4 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
 })();
 </script>
 </body>
-                                </html>
+  </html>
