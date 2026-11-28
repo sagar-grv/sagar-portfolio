@@ -339,11 +339,38 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
 @media(prefers-reduced-motion:reduce){.pgrid.anim article.pcard{animation:none}}
 #aiBar #aiForm{display:none}
 #aiBar.open #aiForm{display:flex}
+
+/* pixel pet */
+#pet{position:fixed;top:.55rem;left:.55rem;z-index:60;width:34px;height:34px;animation:petbob 3.2s ease-in-out infinite}
+@keyframes petbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#pet svg{display:block;width:100%;height:100%}
+/* spotify offline */
+.spot .spic{background:var(--neutral-100);color:var(--neutral-500);outline:1px solid var(--neutral-300)}
+/* insights */
+.ins-note{font-size:.75rem;color:var(--neutral-500)}
+.igrid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:1rem;overflow:hidden;margin-top:.75rem}
+.icell{padding:1.1rem 1.25rem}
+.icell+.icell{border-left:1px solid var(--border)}
+.ilab{font-size:.75rem;color:var(--neutral-500);margin-bottom:.25rem}
+.inum{font-size:1.6rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+/* github legend */
+.ghleg{display:flex;align-items:center;gap:.35rem;margin-top:.6rem;font-size:.72rem;color:var(--neutral-500)}
+.ghleg i{width:.62rem;height:.62rem;border-radius:2px;display:inline-block}
+.ghleg .nrepo{margin-left:auto;font-weight:500;color:var(--foreground);text-decoration:none}
+.ghleg .nrepo:hover{text-decoration:underline}
+/* peeps */
+.peeps{display:flex;align-items:center;justify-content:center;gap:.55rem;width:fit-content;margin:2.75rem auto 0;padding:.5rem 1rem;border-radius:9999px;background:var(--card);box-shadow:0 6px 20px -6px rgba(0,0,0,.18);outline:1px solid var(--neutral-300);font-size:.95rem}
+.peeps .pfaces{display:flex}
+.peeps .pfaces svg{width:1.35rem;height:1.35rem;border-radius:50%;margin-left:-.3rem;box-shadow:0 0 0 2px var(--card)}
+.peeps .pfaces svg:first-child{margin-left:0}
+.peeps b{font-weight:700;font-variant-numeric:tabular-nums}
+.peeps em{font-style:italic;color:var(--neutral-600)}
 </style>
 </head>
 <body id="top">
 <div id="progress"><i></i></div>
 <div id="cursor"></div>
+<div id="pet" aria-hidden="true"></div>
 
 <nav id="dock" aria-label="Section navigation">
   <a class="ditem" href="#top" data-tip="Home" aria-label="Home"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></a>
@@ -391,6 +418,15 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
           <a href="https://www.instagram.com/sagar_grv/" target="_blank" rel="noreferrer" aria-label="Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"></path><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4l0 -8"></path><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path><path d="M16.5 7.5v.01"></path></svg></a>
           <a href="mailto:sagargurav1812@gmail.com" aria-label="Email"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 6.5 5H18c2.2 0 4 1.8 4 4v8Z"></path><polyline points="15,9 18,9 18,11"></polyline><path d="M6.5 5C9 5 11 7 11 9.5V17a2 2 0 0 1-2 2"></path><line x1="6" x2="7" y1="10" y2="10"></line></svg></a>
         </div></div>
+      </div>
+    </div>
+
+    <div class="widget rv spot">
+      <div class="wic spic"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+      <div style="min-width:0;flex:1">
+        <p class="l1">Offline</p>
+        <p class="l2">Not currently listening</p>
+        <p class="l3">Music Activity unavailable</p>
       </div>
     </div>
 
@@ -566,6 +602,18 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
     </div>
     <p class="gh-sub rv">sagar-grv<span class="muted">'s proof of progress</span></p>
     <div class="ghchart rv"><img src="https://ghchart.rshah.org/e04e1a/sagar-grv" alt="Sagar's GitHub contribution heatmap" loading="lazy"/></div>
+    <div class="ghleg rv"><span>Less</span><i style="background:#ececee"></i><i style="background:#f9cdbd"></i><i style="background:#f4a384"></i><i style="background:#ec7346"></i><i style="background:#e04e1a"></i><span>More</span><a class="nrepo" href="https://github.com/new" target="_blank" rel="noreferrer">New repo</a></div>
+  </section>
+
+  <section class="s wrap" id="insights">
+    <div class="gh-head">
+      <h2 class="sh rv"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"></path></svg> Insights</h2>
+      <span class="ins-note rv">Last 7 days</span>
+    </div>
+    <div class="igrid rv">
+      <div class="icell"><p class="ilab">Visitors</p><p class="inum" id="insV">&#8212;</p></div>
+      <div class="icell"><p class="ilab">Views</p><p class="inum" id="insPv">&#8212;</p></div>
+    </div>
   </section>
 
   <section class="s wrap" id="blog">
@@ -610,7 +658,7 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
     </div>
   </section>
 
-  <section class="s wrap">
+  <section class="s wrap" id="personal">
     <h2 class="sh rv"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 17-2.156-1.868A.5.5 0 0 0 18 15.5v.5a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1c0-2.545-3.991-3.97-8.5-4a1 1 0 0 0 0 5c4.153 0 4.745-11.295 5.708-13.5a2.5 2.5 0 1 1 3.31 3.284"></path><path d="M3 21h18"></path></svg> Personal</h2>
     <div class="rows rv">
       <a class="rlink" href="https://www.linkedin.com/feed/update/urn:li:activity:7387922783709818880/" target="_blank" rel="noreferrer">
@@ -623,6 +671,10 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
       </a>
     </div>
   </section>
+  <div class="peeps rv">
+    <span class="pfaces"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f87171"/><circle cx="8.5" cy="10" r="1.4" fill="#171717"/><circle cx="15.5" cy="10" r="1.4" fill="#171717"/><path d="M8 15c1.2 1.4 2.6 2 4 2s2.8-.6 4-2" stroke="#171717" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#facc15"/><circle cx="8.5" cy="10" r="1.4" fill="#171717"/><circle cx="15.5" cy="10" r="1.4" fill="#171717"/><path d="M8 15c1.2 1.4 2.6 2 4 2s2.8-.6 4-2" stroke="#171717" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#a78bfa"/><circle cx="8.5" cy="10" r="1.4" fill="#171717"/><circle cx="15.5" cy="10" r="1.4" fill="#171717"/><path d="M8 15c1.2 1.4 2.6 2 4 2s2.8-.6 4-2" stroke="#171717" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>
+    <span>+<b id="peepN">&#8230;</b></span> <em>peeps</em>
+  </div>
 </main>
 
 <footer id="contact">
@@ -641,7 +693,10 @@ footer .fin{max-width:48rem;margin-inline:auto;padding:4rem 1.25rem 2rem}
         <nav class="fnav">
           <a href="#top">Home</a>
           <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
           <a href="https://medium.com/@sagargurav1812" target="_blank" rel="noreferrer">Blog</a>
+          <a href="#tools">Tools</a>
+          <a href="#personal">Personal</a>
           <a href="https://www.linkedin.com/in/sagargrv/" target="_blank" rel="noreferrer">Resume</a>
           <a href="mailto:sagargurav1812@gmail.com">Contact</a>
         </nav>
@@ -703,6 +758,31 @@ window.sgAiToggle=function(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
   document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
   setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(el){el.classList.add('in')})},1600);
+  // pixel pet
+  var pet=document.getElementById('pet');
+  if(pet){
+    var MAP=["................","..BB........BB..","..BWB......BWB..","..BWWB....BWWB..","..BWWWWBBWWWWB..","..BWWWWWWWWWWB..","..BWWBWWWWBWWB..","..BWWWWPPPWWWWB..",".BWWWWWWWWWWWWB.",".BWWWWWWWWWWWWB.",".BWWWWWWWWWWWWB.",".BWWWWWWWWWWWWB.",".BWWWWWWWWWWWWB.",".BBWWWWWWWWWWBB.","..BWWBWWWWBWWB..","..BBB.BWWB.BBB.."];
+    var PC={B:'#18181b',W:'#ffffff',P:'#f9a8d4'},rects='',eyes='';
+    for(var py=0;py<MAP.length;py++){var prow=MAP[py];
+      for(var px=0;px<prow.length;px++){var pch=prow[px];if(pch==='.')continue;
+        var pr='<rect x="'+px+'" y="'+py+'" width="1.02" height="1.02" fill="'+PC[pch]+'"/>';
+        if(py===6&&(px===5||px===10))eyes+=pr;else rects+=pr;}}
+    pet.innerHTML='<svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">'+rects+'<g id="peteyes">'+eyes+'</g></svg>';
+    var pey=pet.querySelector('#peteyes');
+    setInterval(function(){pey.style.opacity='0';setTimeout(function(){pey.style.opacity='1'},160)},4200);
+  }
+  // insights + peeps (real counters)
+  var AB='https://abacus.jasoncameron.dev';
+  function fmtN(n){try{return Number(n).toLocaleString('en-US')}catch(e){return String(n)}}
+  try{
+    fetch(AB+'/hit/sagar-portfolio/views').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('insPv');if(e)e.textContent=fmtN(d.value)}).catch(function(){});
+    var seen=null;try{seen=localStorage.getItem('sg-seen')}catch(e){}
+    fetch(AB+(seen?'/get/':'/hit/')+'sagar-portfolio/visitors').then(function(r){return r.json()}).then(function(d){
+      try{localStorage.setItem('sg-seen','1')}catch(e){}
+      var v=fmtN(d.value);var e1=document.getElementById('insV');if(e1)e1.textContent=v;
+      var e2=document.getElementById('peepN');if(e2)e2.textContent=v;
+    }).catch(function(){});
+  }catch(e){}
   // zap + volume easter eggs
   function zap(){document.querySelectorAll('.hireme a').forEach(function(a){a.style.animation='none';void a.offsetWidth;a.style.animation='shake .6s ease'})}
   function speak(){try{var u=new SpeechSynthesisUtterance('Sagar Gurav');u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
@@ -711,4 +791,4 @@ window.sgAiToggle=function(){
 })();
 </script>
 </body>
-     </html>
+  </html>
